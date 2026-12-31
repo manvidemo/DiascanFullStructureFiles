@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DIASCAN Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Top navbar -->
+  <nav class="navbar">
+    <div class="navbar-title">DIASCAN</div>
+  </nav>
+
+  <!-- Main app container -->
+  <div class="app-container">
+    <div class="diagnosis-banner">DIAGNOSIS</div>
+
+    <!-- Output box with maximize toggle -->
+    <div class="output-box-container" id="outputBox">
+      <button class="fullscreen-toggle" title="Toggle Maximize" onclick="toggleMaximize()">&#x26F6;</button>
+
+      <div class="scrollable-content">
+        <!-- Live Camera Feed Only -->
+        <div class="camera-wrapper">
+          <video id="cameraFeed" autoplay playsinline muted></video>
+          <div class="camera-status" id="camStatus">Starting camera...</div>
+        </div>
+
+        <!-- Original distance card placeholder -->
+        <div class="sensor-card">
+          <div>Live Distance Target</div>
+          <div class="metric-value">-- cm</div>
+          <div class="metric-sub">(-- mm)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
