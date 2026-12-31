@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>DIASCAN Camera Test</title>
+</head>
+<body>
+  <h2>DIASCAN Camera Diagnostic</h2>
+
+  <p id="secure"></p>
+  <p id="api"></p>
+  <p id="status">Camera not started.</p>
+
+  <button onclick="startCamera()">Test Camera</button>
+
+  <br><br>
+  <video id="camera" autoplay playsinline
+         style="width:100%;max-width:500px;"></video>
+
+  <script>
+    document.getElementById("secure").textContent =
+      "Secure context: " + window.isSecureContext;
+
+    document.getElementById("api").textContent =
+      "Camera API: " +
+      (navigator.mediaDevices
+        ? "Available"
+        : "Unavailable");
+
+    async function startCamera() {
+      try {
+        const stream =
+          await navigator.mediaDevices.getUserMedia({
+            video: true,
+            audio: false
+          });
+
+        document.getElementById("camera").srcObject = stream;
+        document.getElementById("status").textContent =
+          "Camera working!";
+      } catch (error) {
+        document.getElementById("status").textContent =
+          error.name + ": " + error.message;
+      }
+    }
+  </script>
+</body>
+</html>
