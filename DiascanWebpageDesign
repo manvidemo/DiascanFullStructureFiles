@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diascan Dashboard</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: #f4f7f9;
+      color: #1e293b;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Navbar with gradient */
+    .navbar {
+      width: 100%;
+      height: 55px;
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      display: flex;
+      align-items: center;
+      padding: 0 20px;
+    }
+
+    .navbar-title {
+      color: #ffffff;
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    /* Main container */
+    .app-container {
+      flex: 1;
+      width: 100%;
+      background-color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+      position: relative;
+    }
+
+    /* Diagnosis banner */
+    .diagnosis-banner {
+      background-color: #eff6ff;
+      border: 2px solid #3b82f6;
+      border-radius: 30px;
+      text-align: center;
+      padding: 6px 24px;
+      margin-bottom: 15px;
+      font-weight: 800;
+      font-size: 1.35rem;
+      color: #1d4ed8;
+      letter-spacing: 1.5px;
+      width: fit-content;
+    }
+
+    /* Output box: 100% width on mobile, scales back to 50% on laptop screens */
+    .output-box-container {
+      width: 100%;
+      flex: 1;
+      background-color: #eef2f7;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 20px;
+      transition: all 0.25s ease-in-out;
+      min-height: 300px;
+    }
+
+    @media (min-width: 768px) {
+      .output-box-container {
+        width: 50% !important;
+        min-width: 320px;
+      }
+    }
+
+    /* Maximized state */
+    .output-box-container.maximized {
+      position: fixed !important;
+      top: 10px !important;
+      bottom: 10px !important;
+      left: 10px !important;
+      right: 10px !important;
+      width: auto !important;
+      height: auto !important;
+      max-width: none !important;
+      z-index: 9999;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+    }
+
+    @media (min-width: 768px) {
+      .output-box-container.maximized {
+        left: 240px !important;
+        right: 240px !important;
+      }
+    }
+
+    .fullscreen-toggle {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #64748b;
+      font-size: 1.2rem;
+      z-index: 2;
+    }
+
+    .fullscreen-toggle:hover {
+      color: #1e293b;
+    }
+
+    /* Scrollable content area */
+    .scrollable-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .sensor-card {
+      background: white;
+      border: 1px solid #cbd5e1;
+      padding: 15px;
+      border-radius: 8px;
+      text-align: center;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    .metric-value {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #2563eb;
+      margin-top: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top navbar -->
+  <nav class="navbar">
+    <div class="navbar-title">DIASCAN</div>
+  </nav>
+
+  <!-- Main app container -->
+  <div class="app-container">
+    <!-- Diagnosis banner -->
+    <div class="diagnosis-banner">DIAGNOSIS</div>
+
+    <!-- Output box with maximize toggle -->
+    <div class="output-box-container" id="outputBox">
+      <button class="fullscreen-toggle" title="Toggle Maximize" onclick="toggleMaximize()">&#x26F6;</button>
+
+      <div class="scrollable-content">
+        <!-- Live distance reading card -->
+        <div class="sensor-card">
+          <div>Live Distance Target</div>
+          <div class="metric-value">-- cm</div>
+          <div style="color: #64748b; font-size: 0.85rem; margin-top: 4px;">(-- mm)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript for maximize toggle -->
+  <script>
+    function toggleMaximize() {
+      var box = document.getElementById('outputBox');
+      box.classList.toggle('maximized');
+    }
+  </script>
+
+</body>
+</html>
