@@ -8,19 +8,146 @@
 body {
   background-color: #f4f7f9;
   color: #1e293b;
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
+  min-height: 100dvh;
   overflow-x: hidden;
 }
 
-/* Navbar with your original gradient */
+/* Screen switching */
+.screen {
+  display: none;
+  width: 100%;
+  min-height: 100dvh;
+}
+
+.screen.active {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ================= SCREEN 1: FULL-SCREEN CAMERA ================= */
+.camera-stage {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: #090d16;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+video#cameraFeed {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+
+/* Fixed dead-center aiming crosshair */
+.crosshair {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 72px;
+  height: 72px;
+  transform: translate(-50%, -50%);
+  border: 2px solid #38bdf8;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 2;
+  box-shadow: 0 0 15px rgba(56, 189, 248, 0.7);
+}
+
+.crosshair::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  background: #38bdf8;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.camera-top-bar {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  background: linear-gradient(to bottom, rgba(9, 13, 22, 0.75), transparent);
+}
+
+.brand-badge {
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 1rem;
+  letter-spacing: 1px;
+  padding: 6px 14px;
+  border-radius: 20px;
+}
+
+.status-pill {
+  background: rgba(15, 23, 42, 0.75);
+  color: #e2e8f0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.camera-bottom-bar {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  padding: 28px 20px 36px;
+  background: linear-gradient(to top, rgba(9, 13, 22, 0.85), transparent);
+}
+
+.scan-button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  color: #ffffff;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  padding: 14px 32px;
+  border-radius: 40px;
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  cursor: pointer;
+  box-shadow: 0 8px 25px rgba(59, 130, 246, 0.5);
+  transition: transform 0.15s ease;
+}
+
+.scan-button:active {
+  transform: scale(0.96);
+}
+
+.scan-ring {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 8px #ffffff;
+}
+
+/* ================= SCREEN 2: YOUR ORIGINAL DIASCAN RESULTS ================= */
 .navbar {
   width: 100%;
   height: 55px;
   background: linear-gradient(135deg, #3b82f6, #8b5cf6);
   display: flex;
   align-items: center;
+  justify-content: space-between;
   padding: 0 20px;
 }
 
@@ -31,7 +158,21 @@ body {
   letter-spacing: 1px;
 }
 
-/* Main container */
+.rescan-btn {
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.rescan-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
 .app-container {
   flex: 1;
   width: 100%;
@@ -43,7 +184,6 @@ body {
   position: relative;
 }
 
-/* Diagnosis banner */
 .diagnosis-banner {
   background-color: #eff6ff;
   border: 2px solid #3b82f6;
@@ -58,7 +198,6 @@ body {
   width: fit-content;
 }
 
-/* Output box */
 .output-box-container {
   width: 100%;
   flex: 1;
@@ -71,7 +210,7 @@ body {
   overflow: hidden;
   margin-bottom: 20px;
   transition: all 0.25s ease-in-out;
-  min-height: 420px;
+  min-height: 360px;
 }
 
 @media (min-width: 768px) {
@@ -81,7 +220,6 @@ body {
   }
 }
 
-/* Maximized state */
 .output-box-container.maximized {
   position: fixed !important;
   top: 10px !important;
@@ -121,45 +259,39 @@ body {
   background: #ffffff;
 }
 
-/* Scrollable content area */
 .scrollable-content {
   flex: 1;
   overflow-y: auto;
-  padding: 16px;
+  padding: 20px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
 }
 
-/* Live Camera container */
-.camera-wrapper {
-  position: relative;
-  width: 100%;
-  height: 260px;
-  background: #0f172a;
-  border-radius: 8px;
-  overflow: hidden;
+/* Captured scan frame preview */
+.snapshot-card {
+  background: #ffffff;
   border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 10px;
+  text-align: center;
 }
 
-video#cameraFeed {
+canvas#snapshotCanvas {
   width: 100%;
-  height: 100%;
+  max-height: 200px;
   object-fit: cover;
-}
-
-.camera-status {
-  position: absolute;
-  bottom: 8px;
-  left: 8px;
-  background: rgba(15, 23, 42, 0.75);
-  color: #f8fafc;
-  font-size: 0.75rem;
-  padding: 4px 8px;
   border-radius: 6px;
+  background: #0f172a;
 }
 
-/* Original distance card placeholder */
+.snapshot-caption {
+  font-size: 0.75rem;
+  color: #64748b;
+  margin-top: 6px;
+  font-weight: 600;
+}
+
 .sensor-card {
   background: white;
   border: 1px solid #cbd5e1;

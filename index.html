@@ -2,37 +2,64 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DIASCAN Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>DIASCAN</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- Top navbar -->
-  <nav class="navbar">
-    <div class="navbar-title">DIASCAN</div>
-  </nav>
+  <!-- SCREEN 1: FULL-SCREEN LIVE CAMERA SCANNER (Opens Immediately) -->
+  <div id="scannerScreen" class="screen active">
+    <div class="camera-stage">
+      <video id="cameraFeed" autoplay playsinline muted></video>
+      <div class="crosshair"></div>
 
-  <!-- Main app container -->
-  <div class="app-container">
-    <div class="diagnosis-banner">DIAGNOSIS</div>
+      <!-- Top Floating Brand & Status -->
+      <div class="camera-top-bar">
+        <div class="brand-badge">DIASCAN</div>
+        <div class="status-pill" id="camStatus">Starting camera...</div>
+      </div>
 
-    <!-- Output box with maximize toggle -->
-    <div class="output-box-container" id="outputBox">
-      <button class="fullscreen-toggle" title="Toggle Maximize" onclick="toggleMaximize()">&#x26F6;</button>
+      <!-- Bottom Scan Trigger Button -->
+      <div class="camera-bottom-bar">
+        <button id="scanBtn" class="scan-button" onclick="takeScan()">
+          <span class="scan-ring"></span>
+          SCAN TARGET
+        </button>
+      </div>
+    </div>
+  </div>
 
-      <div class="scrollable-content">
-        <!-- Live Camera Feed Only -->
-        <div class="camera-wrapper">
-          <video id="cameraFeed" autoplay playsinline muted></video>
-          <div class="camera-status" id="camStatus">Starting camera...</div>
-        </div>
+  <!-- SCREEN 2: YOUR ORIGINAL DIASCAN DIAGNOSIS OUTPUT PAGE -->
+  <div id="resultsScreen" class="screen">
+    <!-- Top navbar -->
+    <nav class="navbar">
+      <div class="navbar-title">DIASCAN</div>
+      <button class="rescan-btn" onclick="resetToCamera()">&#8634; Scan Again</button>
+    </nav>
 
-        <!-- Original distance card placeholder -->
-        <div class="sensor-card">
-          <div>Live Distance Target</div>
-          <div class="metric-value">-- cm</div>
-          <div class="metric-sub">(-- mm)</div>
+    <!-- Main app container -->
+    <div class="app-container">
+      <!-- Diagnosis banner -->
+      <div class="diagnosis-banner">DIAGNOSIS</div>
+
+      <!-- Output box with maximize toggle -->
+      <div class="output-box-container" id="outputBox">
+        <button class="fullscreen-toggle" title="Toggle Maximize" onclick="toggleMaximize()">&#x26F6;</button>
+
+        <div class="scrollable-content">
+          <!-- Captured Snapshot Thumbnail -->
+          <div class="snapshot-card">
+            <canvas id="snapshotCanvas"></canvas>
+            <div class="snapshot-caption">Captured Scan Frame</div>
+          </div>
+
+          <!-- Observed Distance Card (Ready for ESP32 next!) -->
+          <div class="sensor-card">
+            <div>Observed Distance (VL53L1X)</div>
+            <div class="metric-value" id="distCM">-- cm</div>
+            <div class="metric-sub" id="distMM">(-- mm)</div>
+          </div>
         </div>
       </div>
     </div>
