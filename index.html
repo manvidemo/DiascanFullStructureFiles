@@ -14,11 +14,11 @@
       <video id="cameraFeed" autoplay playsinline muted></video>
       <div class="crosshair"></div>
 
-      <!-- Top Floating Brand, Live Distance & Camera Status -->
+      <!-- Top Floating Brand, Live Distance & AI Status -->
       <div class="camera-top-bar">
         <div class="brand-badge">DIASCAN</div>
-        <div class="status-pill" id="liveAimDist">ESP32: Waiting...</div>
-        <div class="status-pill" id="camStatus">Starting camera...</div>
+        <div class="status-pill" id="liveAimDist">ESP32: Offline</div>
+        <div class="status-pill" id="aiStatus">Loading AI...</div>
       </div>
 
       <!-- Bottom Scan Trigger Button -->
@@ -45,21 +45,52 @@
         <button class="fullscreen-toggle" title="Toggle Maximize" onclick="toggleMaximize()">&#x26F6;</button>
 
         <div class="scrollable-content">
+          <!-- Captured Snapshot -->
           <div class="snapshot-card">
             <canvas id="snapshotCanvas"></canvas>
-            <div class="snapshot-caption">Captured Scan Frame</div>
+            <div class="snapshot-caption">Captured Scan Frame &amp; Target Zone</div>
           </div>
 
+          <!-- 1. Observed AI Classification -->
           <div class="sensor-card">
-            <div>Observed Distance (VL53L1X)</div>
+            <div class="card-tag tag-observed">OBSERVED • VISUAL AI</div>
+            <div class="metric-value" id="aiObject">Analyzing...</div>
+            <div class="metric-sub" id="aiConfidence">Inspecting target zone...</div>
+          </div>
+
+          <!-- 2. Observed Distance -->
+          <div class="sensor-card">
+            <div class="card-tag tag-observed">OBSERVED • DISTANCE (VL53L1X)</div>
             <div class="metric-value" id="distCM">-- cm</div>
             <div class="metric-sub" id="distMM">(-- mm)</div>
+          </div>
+
+          <!-- 3. Structured Diagnostic Assessment (Suspected / Unverified / Next Steps) -->
+          <div class="diagnostic-report-card">
+            <div class="report-row">
+              <span class="card-tag tag-suspected">SUSPECTED INTERPRETATION</span>
+              <p class="report-text" id="diagSuspected">Running diagnostic rules...</p>
+            </div>
+
+            <div class="report-row">
+              <span class="card-tag tag-unverified">UNVERIFIED / LIMITATIONS</span>
+              <p class="report-text" id="diagUnverified">Checking sensor coverage...</p>
+            </div>
+
+            <div class="report-row">
+              <span class="card-tag tag-action">RECOMMENDED NEXT STEP</span>
+              <p class="report-text" id="diagAction">Preparing guidance...</p>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </div>
 
+  <!-- TensorFlow.js & COCO-SSD Object Detection Libraries -->
+    
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.17.0/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.1/dist/mobilenet.min.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
